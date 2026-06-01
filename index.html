@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5efe5" />
+    <title>土耳其 · 9 天山海路线</title>
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="preconnect" href="https://tile.openstreetmap.org" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="返回顶部">
+        <span class="brand-mark">TR</span>
+        <span>
+          <strong>Turkey Pocket Atlas</strong>
+          <small>9-day activity-first route</small>
+        </span>
+      </a>
+      <nav class="topnav" aria-label="页面导航">
+        <a href="#map-section">地图</a>
+        <a href="#balloon">热气球</a>
+        <a href="#roadtrip">D400</a>
+        <a href="#paragliding">滑翔伞</a>
+        <a href="#budget">预算</a>
+        <a href="#booking">预订顺序</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero page-shell">
+        <div class="hero-copy">
+          <p class="eyebrow" id="trip-eyebrow"></p>
+          <h1 id="trip-title"></h1>
+          <p class="hero-subtitle" id="trip-subtitle"></p>
+          <div class="hero-meta" id="trip-meta"></div>
+        </div>
+        <aside class="fare-card">
+          <p>路线版本</p>
+          <strong id="trip-fare"></strong>
+          <span>国际往返另算 · 先确定游玩骨架</span>
+          <small id="trip-fare-note"></small>
+        </aside>
+      </section>
+
+      <section class="map-section" id="map-section">
+        <div class="section-heading page-shell">
+          <div>
+            <p class="eyebrow">MAP-FIRST ITINERARY</p>
+            <h2>先看空间关系，再展开当天安排</h2>
+          </div>
+          <p>点选日期后，地图会聚焦当天路线。境内飞行、接送、徒步、自驾与海上活动使用不同线型。</p>
+        </div>
+        <div class="day-strip page-shell" id="day-filters" aria-label="按日期筛选地图">
+          <button class="day-chip is-active" data-day="all" type="button"><span>全程</span><small>9 天总览</small></button>
+          <button class="day-chip" data-day="d1" type="button"><span>D1</span><small>入卡帕</small></button>
+          <button class="day-chip" data-day="d2" type="button"><span>D2</span><small>热气球</small></button>
+          <button class="day-chip" data-day="d3" type="button"><span>D3</span><small>地下城</small></button>
+          <button class="day-chip" data-day="d4" type="button"><span>D4</span><small>去 Antalya</small></button>
+          <button class="day-chip" data-day="d5" type="button"><span>D5</span><small>D400 东段</small></button>
+          <button class="day-chip" data-day="d6" type="button"><span>D6</span><small>Kaş 慢游</small></button>
+          <button class="day-chip" data-day="d7" type="button"><span>D7</span><small>D400 西段</small></button>
+          <button class="day-chip" data-day="d8" type="button"><span>D8</span><small>滑翔伞</small></button>
+          <button class="day-chip" data-day="d9" type="button"><span>D9</span><small>机动日</small></button>
+        </div>
+        <div class="map-layout page-shell">
+          <div class="map-card">
+            <div id="map" aria-label="卡帕多奇亚行程地图"></div>
+            <div class="map-legend" aria-label="地图图例">
+              <span><i class="legend-line flight"></i>航班</span>
+              <span><i class="legend-line transfer"></i>接送</span>
+              <span><i class="legend-line walk"></i>徒步</span>
+              <span><i class="legend-line drive"></i>自驾</span>
+              <span><i class="legend-line sea"></i>海上 / 滑翔伞</span>
+            </div>
+          </div>
+          <aside class="day-panel" aria-live="polite">
+            <p class="panel-kicker" id="day-date"></p>
+            <div class="panel-heading">
+              <h3 id="day-title"></h3>
+              <span class="pace-tag" id="day-pace"></span>
+            </div>
+            <p class="day-summary" id="day-summary"></p>
+            <ul class="day-items" id="day-items"></ul>
+            <p class="day-note" id="day-note"></p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="content-section page-shell" id="balloon">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">BALLOON STRATEGY</p>
+            <h2>三个日出窗口，只押一个核心体验</h2>
+          </div>
+          <p>天气不由公司决定。区域安全条件不允许起飞时，应改期或按条款退款。</p>
+        </div>
+        <div class="balloon-grid">
+          <div class="slot-card">
+            <div class="slot-rail" id="balloon-slots"></div>
+          </div>
+          <div class="operator-card">
+            <p class="panel-kicker">下单前短名单</p>
+            <h3>比价时不要只看最低价</h3>
+            <div id="balloon-operators"></div>
+            <p class="fine-print">Royal 的欧元价是官网当前参考，不固定换算为英镑。付款前重新确认授权状态、篮筐人数、酒店接送范围和天气退款规则。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="roadtrip-section" id="roadtrip">
+        <div class="page-shell">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">D400 ROAD SPINE</p>
+              <h2>海岸公路拆成两天，Kaş 留一整天</h2>
+            </div>
+            <p>这不是一条赶路路线。Antalya 取车、Fethiye 还车，中间连住 Kaş 两晚。</p>
+          </div>
+          <div class="roadtrip-grid" id="roadtrip-list"></div>
+          <div class="warning-strip">
+            <p class="panel-kicker">新手驾驶提示</p>
+            <ul id="road-warning-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section page-shell" id="paragliding">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">PARAGLIDING BUFFER</p>
+            <h2>滑翔伞也要留一个天气备选日</h2>
+          </div>
+          <p>Babadağ 起飞、Ölüdeniz 落地。具体时段服从当天风况，路线不把体验压在唯一一天。</p>
+        </div>
+        <div class="paragliding-grid" id="paragliding-slots"></div>
+      </section>
+
+      <section class="budget-section" id="budget">
+        <div class="page-shell">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">BUDGET FOR TWO</p>
+              <h2>先看路线预算，国际往返单独比较</h2>
+            </div>
+            <div class="budget-toggle-group" aria-label="预算模式">
+              <button class="budget-toggle is-active" type="button" data-budget-mode="value">性价比档</button>
+              <button class="budget-toggle" type="button" data-budget-mode="comfort">舒适档</button>
+            </div>
+          </div>
+          <div class="budget-layout">
+            <div class="budget-total">
+              <p id="budget-label"></p>
+              <strong id="budget-total"></strong>
+              <span id="budget-caption"></span>
+            </div>
+            <div class="budget-table" id="budget-rows"></div>
+          </div>
+          <p class="fine-print">预算均为两人、不含购物，也不含国际往返机票。所有金额都是路线阶段的规划区间，购买时需实时复核。</p>
+        </div>
+      </section>
+
+      <section class="content-section page-shell" id="booking">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">BOOKING ORDER</p>
+            <h2>按这个顺序下单，减少返工</h2>
+          </div>
+          <p>先锁定路线结构，再用境内航班反推国际往返。天气相关项目都要留余量。</p>
+        </div>
+        <div class="booking-grid" id="booking-list"></div>
+      </section>
+
+      <section class="signals-section">
+        <div class="page-shell">
+          <div class="section-heading compact">
+            <div>
+              <p class="eyebrow">REAL-GUIDE SIGNALS</p>
+              <h2>小红书评论区：共识与冲突都保留</h2>
+            </div>
+            <p>过滤明显推广笔记后，仅保留能影响路线选择的经验信号。个体感受不会被包装成事实。</p>
+          </div>
+          <div class="signal-grid" id="signal-list"></div>
+        </div>
+      </section>
+
+      <section class="content-section page-shell sources-section">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">SOURCE DESK</p>
+            <h2>出发前再次打开这些链接</h2>
+          </div>
+          <p>航班、价格与运营状态都可能变化。官方页面优先，小红书只作为路线经验。</p>
+        </div>
+        <div class="source-grid" id="source-list"></div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="page-shell footer-inner">
+        <p>Turkey Pocket Atlas · 生成于 2026 年 6 月 1 日</p>
+        <p>9 天游玩版：国际往返另算，伊斯坦布尔仅作中转入口。</p>
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="guide-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
